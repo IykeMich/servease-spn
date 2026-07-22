@@ -1,0 +1,14 @@
+import { BrowserRouter, Routes, Route } from "react-router"
+import { routes } from "@/router/routes"
+
+export const Router = () => {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {routes.map((route) => (
+          <Route key={route.path} path={route.path} element={<route.component />} />
+        ))}
+      </Routes>
+    </BrowserRouter>
+  )
+}
