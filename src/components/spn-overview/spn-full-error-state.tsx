@@ -1,4 +1,5 @@
 import errorIcon from "@/assets/icon/error-image-with-bg.svg"
+import { SpnButton } from "@/components/spn-overview/spn-button"
 
 interface SpnFullErrorStateProps {
   title: string
@@ -20,13 +21,9 @@ export function SpnFullErrorState({ title, descriptionLines, onRetry }: SpnFullE
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={onRetry}
-        className="w-full max-w-[340px] rounded-lg bg-spn-green py-3.5 text-base font-semibold text-white transition-colors hover:bg-spn-green-dark active:scale-[0.98]"
-      >
+      <SpnButton onClick={onRetry} className="max-w-85 py-3.5 text-base">
         Try again
-      </button>
+      </SpnButton>
     </div>
   )
 }

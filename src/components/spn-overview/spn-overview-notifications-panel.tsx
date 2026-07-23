@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react"
 import { Briefcase, Medal, Share2, TrendingUp, Trophy, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SpnIconButton } from "@/components/spn-overview/spn-icon-button"
+import { SpnButton } from "@/components/spn-overview/spn-button"
 import type { SpnNotification, SpnNotificationIcon } from "@/components/spn-overview/spn-overview-mocks"
 
 const spnNotificationIconMap: Record<SpnNotificationIcon, LucideIcon> = {
@@ -31,14 +33,16 @@ export function SpnOverviewNotificationsPanel({
           <h2 className="text-2xl font-bold text-spn-ink">Notifications</h2>
           <p className="mt-1 text-sm text-spn-ink/50">{unreadCount} unread</p>
         </div>
-        <button
-          type="button"
+        <SpnIconButton
+          icon={X}
+          ariaLabel="Close notifications"
           onClick={onClose}
-          aria-label="Close notifications"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full border border-spn-ink/40 text-spn-ink transition-colors hover:bg-spn-ink/5 active:scale-95"
-        >
-          <X className="size-4" strokeWidth={2} />
-        </button>
+          variant="subtle"
+          size="sm"
+          roundedClassName="rounded-full"
+          className="border border-spn-ink/40"
+          iconClassName="size-4"
+        />
       </div>
 
       <div className="max-h-[80vh] overflow-y-auto">
@@ -81,13 +85,9 @@ export function SpnOverviewNotificationsPanel({
       </div>
 
       <div className="p-6 pt-4">
-        <button
-          type="button"
-          onClick={onMarkAllRead}
-          className="w-full rounded-full border border-spn-green py-3 text-sm font-semibold text-spn-green transition-colors hover:bg-spn-green/10 active:scale-[0.99]"
-        >
+        <SpnButton variant="outline" onClick={onMarkAllRead} className="rounded-full py-3">
           Mark all as read
-        </button>
+        </SpnButton>
       </div>
     </div>
   )

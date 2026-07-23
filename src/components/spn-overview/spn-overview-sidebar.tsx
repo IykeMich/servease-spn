@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router"
 import { Award, LayoutGrid, Medal, Share2, BarChart3, Star, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SpnIconButton } from "@/components/spn-overview/spn-icon-button"
+import { SpnAvatarInitials } from "@/components/spn-overview/spn-avatar-initials"
 import type { SpnProviderProfile } from "@/components/spn-overview/spn-overview-mocks"
 
 interface SpnNavItem {
@@ -47,14 +49,16 @@ export function SpnOverviewSidebar({
             <span>Serv</span>
             <span className="rounded-[3px] bg-spn-green px-2 py-1 text-white">Ease</span>
           </div>
-          <button
-            type="button"
+          <SpnIconButton
+            icon={X}
+            ariaLabel="Close menu"
             onClick={onClose}
-            aria-label="Close menu"
-            className="flex size-8 items-center justify-center rounded-full text-spn-ink transition-colors hover:bg-black/5 active:scale-95 lg:hidden"
-          >
-            <X className="size-4" strokeWidth={2} />
-          </button>
+            variant="subtle"
+            size="sm"
+            roundedClassName="rounded-full"
+            className="lg:hidden"
+            iconClassName="size-4"
+          />
         </div>
 
         <nav className="flex flex-col border-b border-black/60">
@@ -92,9 +96,7 @@ export function SpnOverviewSidebar({
             style={{ background: "linear-gradient(135deg, #28682fcc, #00543a)" }}
           >
             <div className="flex items-center gap-2.5 rounded-full bg-white/12 py-1.5 pl-1.5 pr-4">
-              <div className="flex size-9 items-center justify-center rounded-full bg-spn-gold text-xs font-bold text-spn-green-dark">
-                {providerProfile.initials}
-              </div>
+              <SpnAvatarInitials initials={providerProfile.initials} />
               <div className="flex flex-col">
                 <span className="text-sm text-white">{providerProfile.fullName}</span>
                 <span className="text-xs text-white/40">{providerProfile.role}</span>
