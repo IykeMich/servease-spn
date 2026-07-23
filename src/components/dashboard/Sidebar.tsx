@@ -25,12 +25,35 @@ function Logo() {
 function ProviderCard() {
   return (
     <div
-      className="ml-[13px] flex h-[133px] w-[209px] flex-col justify-between overflow-hidden rounded-[18px] bg-[linear-gradient(153.0927440430241deg,rgba(40,104,47,0.8)_17.936%,rgb(0,84,58)_85.24%)] px-4 py-3"
+      className="mx-auto flex h-[133px] w-full max-w-[209px] flex-col justify-between overflow-hidden rounded-[18px] bg-[linear-gradient(153.0927440430241deg,rgba(40,104,47,0.8)_17.936%,rgb(0,84,58)_85.24%)] px-4 py-3"
     >
       <div className="space-y-1 text-center text-white">
-        <p className="text-[12px] font-semibold leading-tight">Servease Provider Network (SPN)</p>
-        <div className="mx-auto flex items-center gap-2 text-[15px] font-medium">
-          <span>Provider Portal</span>
+        <p
+          className="whitespace-nowrap leading-none"
+          style={{
+            fontFamily: "Lato, Arial, sans-serif",
+            fontWeight: 700,
+            fontSize: "12px",
+            lineHeight: "100%",
+            letterSpacing: "0%",
+            color: "#FFFFFF",
+          }}
+        >
+          Servease Provider Network (SPN)
+        </p>
+        <div className="mx-auto flex items-center justify-center gap-2">
+          <span
+            style={{
+              fontFamily: "Lato, Arial, sans-serif",
+              fontWeight: 300,
+              fontSize: "14px",
+              lineHeight: "100%",
+              letterSpacing: "0%",
+              color: "#FFFFFF",
+            }}
+          >
+            Provider Portal
+          </span>
           <img alt="Star" className="h-[15px] w-[15px]" src={figmaAssets.star} />
         </div>
       </div>

@@ -3,27 +3,35 @@ import { figmaAssets } from "./assets"
 export function TierCard() {
   return (
     <section className="relative w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#28682f]/80 via-[#005436] to-[#005436] p-6">
-      <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <img alt="Tier ring" className="h-[122px] w-[122px]" src={figmaAssets.tierRing} />
+      <div className="flex flex-col gap-8 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex items-center gap-8">
+          <div className="relative h-[142px] w-[142px]">
+            <img alt="Tier ring" className="h-full w-full" src={figmaAssets.tierRing} />
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <div className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#f4c34a]/20">
+                <img alt="Badge icon" className="h-[20px] w-[20px]" src={figmaAssets.badgeCard} />
+              </div>
+              <p className="mt-2 text-[20px] font-black leading-none text-white">53%</p>
+            </div>
+          </div>
           <div>
             <p className="text-[9px] uppercase tracking-[0.18em] text-white">YOUR TIER</p>
-            <p className="mt-3 text-[20px] font-black leading-[24px] text-white">Gold</p>
-            <p className="mt-2 text-[14px] text-white">
+            <p className="mt-3 text-[32px] font-black leading-[36px] text-white">Gold</p>
+            <p className="mt-2 text-[16px] text-white">
               237 jobs to <span className="font-black">Platinum</span>
             </p>
           </div>
         </div>
-        <div className="flex flex-col items-start gap-3 text-right text-white sm:items-end">
-          <p className="text-[12px]">
+        <div className="space-y-3 text-right text-white">
+          <p className="text-[14px]">
             Jobs Completed: <span className="font-black">263</span>
           </p>
-          <p className="text-[12px]">
+          <p className="text-[14px]">
             Reward Earnings: <span className="font-black">₦85,000</span>
           </p>
         </div>
       </div>
-      <div className="mt-6 flex flex-col gap-3">
+      <div className="mt-6 space-y-3">
         <div className="flex flex-col gap-2 text-[12px] font-semibold text-white sm:flex-row sm:items-center sm:justify-between">
           <span>Earnings towards Platinum</span>
           <span>₦2.9M / ₦50M</span>
@@ -34,9 +42,6 @@ export function TierCard() {
         <p className="text-[12px] font-semibold text-white/90">
           Both job count and earnings must be met to advance.
         </p>
-      </div>
-      <div className="absolute right-6 top-6 flex h-[24px] w-[24px] items-center justify-center rounded-full bg-white/10">
-        <img alt="Badge" className="h-[24px] w-[24px]" src={figmaAssets.badgeCard} />
       </div>
     </section>
   )
