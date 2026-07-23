@@ -13,12 +13,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@heroui/react": "^3.2.2",
+    "@heroui/theme": "^2.4.26",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "framer-motion": "^12.42.2",
     "lucide-react": "^0.523.0",
+    "radix-ui": "^1.6.5",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router": "^8.3.0",
+    "recharts": "^3.10.0",
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
