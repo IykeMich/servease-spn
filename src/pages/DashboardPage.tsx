@@ -6,17 +6,14 @@ import {
   TierCard,
 } from "@/components/dashboard/Cards"
 import { figmaAssets } from "@/components/dashboard/assets"
-import { Sidebar } from "@/components/dashboard/Sidebar"
 import { TopNav } from "@/components/dashboard/TopNav"
 import { DashboardLayout } from "@/layouts/DashboardLayout"
 
 export function DashboardPage() {
   return (
     <DashboardLayout>
-      <div className="flex min-h-screen gap-6">
-        <Sidebar />
-        <main className="min-w-0 flex-1">
-          <TopNav />
+      <main className="min-w-0">
+        <TopNav />
           <section className="mb-6">
             <h1 className="font-['Lato',Arial,sans-serif] text-[24px] font-bold text-[#333]">SPN Overview</h1>
             <p className="mt-2 max-w-[780px] text-[18px] font-semibold text-[rgba(51,51,51,0.8)]">
@@ -38,7 +35,6 @@ export function DashboardPage() {
             </div>
           </div>
         </main>
-      </div>
     </DashboardLayout>
   )
 }

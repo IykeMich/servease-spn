@@ -1,0 +1,163 @@
+import { DashboardLayout } from "@/layouts/DashboardLayout"
+import { TopNav } from "@/components/dashboard/TopNav"
+import { figmaAssets } from "@/components/dashboard/assets"
+import { dashboardTokens } from "@/lib/dashboard-tokens"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Card, CardContent } from "@/components/ui/card"
+
+const podiumProviders = [
+  {
+    name: "Chidi Obi",
+    initials: "CO",
+    trade: "Plumber",
+    jobs: "125 Jobs",
+    image: figmaAssets.leaderboardAkiki,
+    cardClassName: "h-[128px] w-[132px]",
+  },
+  {
+    name: "Isaac Okiki",
+    initials: "IO",
+    trade: "Electrician",
+    jobs: "205 Jobs",
+    image: figmaAssets.leaderboardAvatarBgActive,
+    isWinner: true,
+    cardClassName: "h-[150px] w-[132px]",
+  },
+  {
+    name: "Festus Raymond",
+    initials: "FR",
+    trade: "Carpenter",
+    jobs: "101 Jobs",
+    image: figmaAssets.leaderboardCurrentAvatar,
+    cardClassName: "h-[128px] w-[132px]",
+  },
+]
+
+const leaderboardRows = [
+  { rank: "4", name: "Chidi Obi", initials: "CO", trade: "Plumber", jobs: "97 Jobs" },
+  { rank: "5", name: "Jack Adesanya", initials: "JA", trade: "Plumber", jobs: "92 Jobs" },
+  { rank: "6", name: "Rachel Ade", initials: "RA", trade: "Makeup Artist", jobs: "88 Jobs" },
+  { rank: "7", name: "Ngozi Adiche", initials: "NA", trade: "Private Chef", jobs: "79 Jobs" },
+  { rank: "8", name: "Yusuf Bello", initials: "YB", trade: "Electrician", jobs: "72 Jobs" },
+  { rank: "9", name: "Grace Effiong", initials: "GE", trade: "Painter", jobs: "68 Jobs" },
+  { rank: "10", name: "Kelvin Okoye", initials: "KO", trade: "Mechanic", jobs: "64 Jobs" },
+  { rank: "11", name: "Adaeze Chukwu", initials: "AC", trade: "Carpenter", jobs: "59 Jobs" },
+  { rank: "12", name: "Musa Ibrahim", initials: "MI", trade: "Cleaner", jobs: "56 Jobs" },
+]
+
+function PodiumAvatar({
+  image,
+  name,
+}: {
+  image: string
+  name: string
+}) {
+  return (
+    <div className="absolute left-1/2 top-0 h-[64px] w-[64px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-[#0b7a5f] bg-white p-[3px] shadow-sm">
+      <img className="h-full w-full rounded-full object-cover" src={image} alt={name} />
+    </div>
+  )
+}
+
+function PodiumCard() {
+  return (
+    <Card className="h-[255px] w-[430px] rounded-[20px] border-0 bg-white py-0 shadow-[0px_5px_15px_0px_rgba(0,0,0,0.1)]">
+      <CardContent className="h-full px-[18px] py-[22px]">
+        <p className="text-[14px] font-normal leading-[24px] text-[#333]">Top providers this month, ranked by jobs completed</p>
+        <div className="mt-[27px] flex h-[170px] items-end justify-center gap-[14px]">
+          {podiumProviders.map((provider) => (
+            <div
+              key={provider.name}
+              className={`relative flex flex-col items-center rounded-[18px] bg-[#e0f1ee] px-[8px] pb-[13px] pt-[38px] ${provider.cardClassName}`}
+            >
+              <PodiumAvatar
+                image={provider.image}
+                name={provider.name}
+              />
+              <p className="whitespace-nowrap text-center text-[14px] font-bold leading-normal text-[#333]">{provider.name}</p>
+              <div className="mt-[4px] h-[14px]">
+                {provider.isWinner ? (
+                  <img className="h-[14px] w-[14px] object-contain" src={figmaAssets.leaderboardCrown} alt="" />
+                ) : (
+                  <span className="block h-[10px] w-[10px] rounded-full border border-[#f4c34a]" />
+                )}
+              </div>
+              <p className="mt-[3px] text-center text-[12px] font-normal leading-normal text-[rgba(51,51,51,0.6)]">{provider.trade}</p>
+              <p className="mt-[4px] text-center text-[14px] font-extrabold leading-normal text-[#0b7a5f]">{provider.jobs}</p>
+              {provider.isWinner ? <p className="mt-[9px] whitespace-nowrap text-center text-[12px] font-black leading-normal text-[#333]">#No 1 on board</p> : null}
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+function RankAvatar({ initials, active = false }: { initials: string; active?: boolean }) {
+  return (
+    <Avatar className={`h-[25px] w-[25px] ${active ? "bg-white" : "bg-[#b8dad3]"}`}>
+      <AvatarFallback className={`text-[12px] font-bold ${active ? "text-[#0b7a5f]" : "text-white"}`}>{initials}</AvatarFallback>
+    </Avatar>
+  )
+}
+
+function LeaderboardTable() {
+  return (
+    <Card className="w-full min-w-0 overflow-hidden rounded-[12px] border-0 bg-white py-0 shadow-[0px_5px_15px_0px_rgba(0,0,0,0.1)]">
+      <CardContent className="px-0">
+        <div className="grid h-[45px] grid-cols-[48px_minmax(140px,1fr)_minmax(100px,120px)_minmax(80px,1fr)] items-center border-b border-[rgba(51,51,51,0.18)] px-[30px] text-[14px] font-bold uppercase leading-normal text-[rgba(51,51,51,0.3)]">
+          <span>Rank</span>
+          <span>Provider Name</span>
+          <span>Trade</span>
+          <span className="text-right">Jobs</span>
+        </div>
+
+        {leaderboardRows.map((row) => (
+          <div
+            key={`${row.rank}-${row.name}`}
+            className="grid h-[48px] min-w-0 grid-cols-[48px_minmax(140px,1fr)_minmax(100px,120px)_minmax(80px,1fr)] items-center border-b border-[rgba(51,51,51,0.3)] px-[30px] text-[14px] leading-normal text-[#333]"
+          >
+            <span>{row.rank}</span>
+            <div className="flex min-w-0 items-center gap-[6px]">
+              <RankAvatar initials={row.initials} />
+              <span className="truncate font-bold">{row.name}</span>
+            </div>
+            <span className="font-normal">{row.trade}</span>
+            <span className="text-right font-extrabold text-[#0b7a5f]">{row.jobs}</span>
+          </div>
+        ))}
+
+        <div className="grid h-[67px] grid-cols-[48px_minmax(150px,1fr)_210px] items-center bg-[#88c4b8] px-[30px] text-[14px] leading-normal text-white">
+          <span>_</span>
+          <div className="flex items-center gap-[6px] font-bold">
+            <RankAvatar initials="LO" active />
+            <span>Linda Okoye (You)</span>
+          </div>
+          <span className="font-normal leading-[18px]">Complete your first job to appear on the leaderboard</span>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+export default function LeaderboardView() {
+  return (
+    <DashboardLayout>
+      <div className="min-w-0">
+        <TopNav />
+
+        <section className="mt-[28px]">
+          <h1 className="text-[24px] font-bold leading-normal text-[#333]">Leaderboard</h1>
+          <p className="mt-[2px] text-[18px] font-semibold leading-[24px] text-[rgba(51,51,51,0.8)]">
+            Top providers this month, ranked by jobs completed.
+          </p>
+        </section>
+
+        <section className="mt-[16px] grid w-full grid-cols-1 gap-6 lg:grid-cols-[430px_1fr]" style={{ color: dashboardTokens.colors.text }}>
+          <PodiumCard />
+          <LeaderboardTable />
+        </section>
+      </div>
+    </DashboardLayout>
+  )
+}

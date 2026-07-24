@@ -1,33 +1,74 @@
+import { useContext } from "react"
+import { Bell, Calendar, Menu, Search } from "lucide-react"
+import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { figmaAssets } from "./assets"
+import { DashboardLayoutContext } from "@/layouts/DashboardLayout"
 
-export function TopNav() {
+interface TopNavProps {
+  dateLabel?: string
+  profileName?: string
+  profileRole?: string
+  avatarSrc?: string
+  onOpenSidebar?: () => void
+}
+
+export function TopNav({
+  dateLabel = "30th May 2025",
+  profileName = "Linda Okoye",
+  profileRole = "Provider",
+  avatarSrc = figmaAssets.avatar,
+  onOpenSidebar,
+}: TopNavProps) {
+  const layoutContext = useContext(DashboardLayoutContext)
+  const openSidebar = onOpenSidebar ?? layoutContext?.openSidebar
+
   return (
-    <div className="mb-6 grid gap-4 xl:grid-cols-[1.4fr_0.6fr] items-center">
-      <label className="relative flex min-w-0 items-center rounded-[42px] bg-[rgba(97,97,97,0.1)] px-6 py-3">
-        <img alt="" className="h-[16px] w-[16px]" src={figmaAssets.search} />
-        <span className="ml-3 text-[16px] font-medium leading-normal text-[rgba(51,51,51,0.6)]">Search</span>
-        <input aria-label="Search" className="ml-4 min-w-0 flex-1 bg-transparent text-[16px] outline-none" />
-      </label>
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        <button className="flex h-[42px] min-w-[152px] items-center justify-center rounded-[8px] bg-[#0b7a5f] opacity-60 px-4 text-white" type="button">
-          <img alt="" className="h-[20px] w-[20px]" src={figmaAssets.calendar} />
-          <span className="ml-3 text-[14px] font-semibold">30th May 2025</span>
-        </button>
+    <div className="mb-6 flex w-full flex-wrap items-center gap-3 sm:flex-nowrap">
+      {openSidebar ? (
         <button
-          aria-label="Notifications"
-          className="grid h-[56px] w-[58px] place-items-center rounded-[11.39px] border border-[rgba(11,122,95,0.5)] bg-[rgba(11,122,95,0.1)]"
           type="button"
+          aria-label="Open menu"
+          onClick={openSidebar}
+          className="inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[14px] border border-[#0b7a5f] bg-white shadow-sm lg:hidden"
         >
-          <img alt="" className="h-[28px] w-[28px]" src={figmaAssets.notification} />
+          <Menu className="size-5 text-[#0b7a5f]" strokeWidth={1.5} />
         </button>
-        <button className="flex min-w-[220px] items-center gap-3 rounded-[15px] border border-[rgba(11,122,95,0.5)] bg-[rgba(11,122,95,0.1)] px-4 py-3" type="button">
-          <img alt="Linda Okoye" className="h-[35px] w-[35px] rounded-full object-cover" src={figmaAssets.avatar} />
-          <div className="flex flex-col">
-            <span className="text-[14px] font-semibold text-[#333]">Linda Okoye</span>
-            <span className="text-[12px] font-semibold text-[rgba(51,51,51,0.6)]">Provider</span>
-          </div>
-        </button>
-      </div>
+      ) : null}
+
+      <label className="flex h-[48px] min-w-[200px] flex-1 items-center gap-3 rounded-[9999px] bg-[#f3f7f4] px-4 shadow-[inset_0_0_0_1px_rgba(11,122,95,0.08)] focus-within:ring-2 focus-within:ring-[#0b7a5f]/20">
+        <Search className="size-4.5 shrink-0 text-[#7b857e]" strokeWidth={1.6} />
+        <input
+          aria-label="Search"
+          placeholder="Search"
+          className="min-w-0 flex-1 bg-transparent text-[14px] font-medium text-[#323232] outline-none placeholder:text-[#7b857e]"
+        />
+      </label>
+
+      <button
+        type="button"
+        className="flex h-[48px] shrink-0 items-center rounded-[14px] bg-[#0b7a5f] px-3.5 text-white shadow-sm transition-colors hover:bg-[#0a6f51]"
+      >
+        <Calendar className="size-4.5 shrink-0" strokeWidth={1.75} />
+        <span className="ml-2 whitespace-nowrap text-xs font-semibold">{dateLabel}</span>
+      </button>
+
+      <button
+        type="button"
+        aria-label="Notifications"
+        className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-[14px] border border-[#0b7a5f] bg-white shadow-sm"
+      >
+        <Bell className="size-5 text-[#f4c34a]" strokeWidth={1.5} />
+      </button>
+
+      <button type="button" className="flex h-[48px] shrink-0 items-center gap-2.5 rounded-[14px] bg-[#0b7a5f] px-3 text-white shadow-sm">
+        <Avatar className="h-[34px] w-[34px] overflow-hidden">
+          <AvatarImage src={avatarSrc} alt={profileName} />
+        </Avatar>
+        <div className="flex flex-col text-left">
+          <span className="whitespace-nowrap text-xs font-semibold leading-tight">{profileName}</span>
+          <span className="text-[11px] font-medium leading-tight text-[#e7f1e9]">{profileRole}</span>
+        </div>
+      </button>
     </div>
   )
 }
