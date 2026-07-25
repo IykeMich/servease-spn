@@ -1,5 +1,9 @@
+import { useState } from "react"
 import { DashboardLayout } from "@/layouts/DashboardLayout"
 import { TopNav } from "@/components/dashboard/TopNav"
+import { SpnFullErrorState } from "@/components/spn-overview/spn-full-error-state"
+import { SpnOverviewDevStateSwitcher } from "@/components/spn-overview/spn-overview-dev-state-switcher"
+import type { SpnOverviewStatus } from "@/components/spn-overview/spn-overview-mocks"
 import { figmaAssets } from "@/components/dashboard/assets"
 import { dashboardTokens } from "@/lib/dashboard-tokens"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -12,6 +16,7 @@ const podiumProviders = [
     trade: "Plumber",
     jobs: "125 Jobs",
     image: figmaAssets.leaderboardAkiki,
+    icon: figmaAssets.award05Png,
     cardClassName: "h-[128px] w-[132px]",
   },
   {
@@ -21,6 +26,7 @@ const podiumProviders = [
     jobs: "205 Jobs",
     image: figmaAssets.leaderboardAvatarBgActive,
     isWinner: true,
+    icon: figmaAssets.crownIcon,
     cardClassName: "h-[150px] w-[132px]",
   },
   {
@@ -29,6 +35,7 @@ const podiumProviders = [
     trade: "Carpenter",
     jobs: "101 Jobs",
     image: figmaAssets.leaderboardCurrentAvatar,
+    icon: figmaAssets.award05Alt,
     cardClassName: "h-[128px] w-[132px]",
   },
 ]
@@ -75,12 +82,8 @@ function PodiumCard() {
                 name={provider.name}
               />
               <p className="whitespace-nowrap text-center text-[14px] font-bold leading-normal text-[#333]">{provider.name}</p>
-              <div className="mt-[4px] h-[14px]">
-                {provider.isWinner ? (
-                  <img className="h-[14px] w-[14px] object-contain" src={figmaAssets.leaderboardCrown} alt="" />
-                ) : (
-                  <span className="block h-[10px] w-[10px] rounded-full border border-[#f4c34a]" />
-                )}
+              <div className="mt-[4px] h-[18px]">
+                <img className="h-[18px] w-[18px] object-contain" src={provider.icon ?? (provider.isWinner ? figmaAssets.leaderboardCrown : figmaAssets.award05)} alt="Achievement icon" />
               </div>
               <p className="mt-[3px] text-center text-[12px] font-normal leading-normal text-[rgba(51,51,51,0.6)]">{provider.trade}</p>
               <p className="mt-[4px] text-center text-[14px] font-extrabold leading-normal text-[#0b7a5f]">{provider.jobs}</p>
@@ -141,22 +144,46 @@ function LeaderboardTable() {
 }
 
 export default function LeaderboardView() {
+  const [status, setStatus] = useState<SpnOverviewStatus>("error")
+
+  const handleRetry = () => {
+    setStatus("loading")
+    setTimeout(() => {
+      setStatus("loaded")
+    }, 1500)
+  }
+
   return (
     <DashboardLayout>
       <div className="min-w-0">
         <TopNav />
 
         <section className="mt-[28px]">
-          <h1 className="text-[24px] font-bold leading-normal text-[#333]">Leaderboard</h1>
-          <p className="mt-[2px] text-[18px] font-semibold leading-[24px] text-[rgba(51,51,51,0.8)]">
-            Top providers this month, ranked by jobs completed.
-          </p>
+          <div className="mb-6 mt-6 flex items-center justify-between">
+            <div>
+              <h1 className="text-[24px] font-bold leading-normal text-[#333]">Leaderboard</h1>
+              <p className="mt-[2px] text-[18px] font-semibold leading-[24px] text-[rgba(51,51,51,0.8)]">
+                Top providers this month, ranked by jobs completed.
+              </p>
+            </div>
+            <SpnOverviewDevStateSwitcher status={status} onStatusChange={setStatus} />
+          </div>
         </section>
 
-        <section className="mt-[16px] grid w-full grid-cols-1 gap-6 lg:grid-cols-[430px_1fr]" style={{ color: dashboardTokens.colors.text }}>
-          <PodiumCard />
-          <LeaderboardTable />
-        </section>
+        {status === "error" ? (
+          <div className="mt-12">
+            <SpnFullErrorState
+              title="Couldn't load the leaderboard"
+              descriptionLines={["Check your connection and try again.", "Your leaderboard position is still safe."]}
+              onRetry={handleRetry}
+            />
+          </div>
+        ) : (
+          <section className="mt-[16px] grid w-full grid-cols-1 gap-6 lg:grid-cols-[430px_1fr]" style={{ color: dashboardTokens.colors.text }}>
+            <PodiumCard />
+            <LeaderboardTable />
+          </section>
+        )}
       </div>
     </DashboardLayout>
   )

@@ -147,9 +147,9 @@ export function ClimbCard() {
   )
 }
 
-export function ReferralCard() {
+export function ReferralCard({ className }: { className?: string }) {
   return (
-    <section className="w-full rounded-[18px] bg-white p-6 shadow-[0px_5px_20.9px_0px_rgba(0,0,0,0.1)]">
+    <section className={`w-full rounded-[18px] bg-white p-6 shadow-[0px_5px_20.9px_0px_rgba(0,0,0,0.1)] ${className || ""}`}>
       <div className="flex items-center justify-between">
         <p className="text-[18px] font-extrabold text-[#333]">Referral Program</p>
         <img alt="Arrow" className="h-[24px] w-[24px] rotate-90" src={figmaAssets.arrowUp01} />

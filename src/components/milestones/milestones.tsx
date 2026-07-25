@@ -4,6 +4,7 @@ import { SpnFullErrorState } from "@/components/spn-overview/spn-full-error-stat
 import { TopNav } from "@/components/dashboard/TopNav"
 import { MilestonesTabs } from "@/components/milestones/milestones-tabs"
 import { MilestonesTabContent } from "@/components/milestones/milestones-tab-content"
+import { SpnOverviewDevStateSwitcher } from "@/components/spn-overview/spn-overview-dev-state-switcher" // Import the state switcher
 import {
   milestonesEarningsEmptyBanner,
   milestonesEarningsEmptyMock,
@@ -45,11 +46,14 @@ export function Milestones() {
     <div className="min-w-0">
       <TopNav dateLabel={spnDateRangeLabelMock} profileName={spnProviderProfileMock.fullName} profileRole={spnProviderProfileMock.role} />
 
-      <div className="mt-6 lg:mt-8">
-        <h1 className="text-xl font-bold text-spn-ink sm:text-2xl">Milestones</h1>
-        <p className="mt-1 text-base font-semibold text-spn-ink/80 sm:text-lg">
-          Job and earnings thresholds, tracked side by side.
-        </p>
+      <div className="mt-6 flex items-center justify-between lg:mt-8"> {/* Modified div for alignment */}
+        <div>
+          <h1 className="text-xl font-bold text-spn-ink sm:text-2xl">Milestones</h1>
+          <p className="mt-1 text-base font-semibold text-spn-ink/80 sm:text-lg">
+            Job and earnings thresholds, tracked side by side.
+          </p>
+        </div>
+        <SpnOverviewDevStateSwitcher status={status} onStatusChange={setStatus} /> {/* Add the state switcher */}
       </div>
 
       {status === "error" ? (
