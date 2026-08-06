@@ -178,14 +178,12 @@ export default function BadgesView() {
                         iconSrc={item.iconSrc}
                         size="sm"
                         isEarned={item.isEarned}
-                        locked={item.locked}
                         badgeColor={item.badgeColor}
                         textColor={item.textColor}
                         iconWidth={item.iconWidth}
                         iconHeight={item.iconHeight}
                         cardWidth={item.cardWidth}
                         cardHeight={item.cardHeight}
-                        hideCard={item.hideCard}
                       />
                     ))}
                   </div>
@@ -276,14 +274,12 @@ export default function BadgesView() {
                         iconSrc={item.iconSrc}
                         size="sm"
                         isEarned={item.isEarned}
-                        locked={item.locked}
                         badgeColor={item.badgeColor}
                         textColor={item.textColor}
                         iconWidth={item.iconWidth}
                         iconHeight={item.iconHeight}
                         cardWidth={item.cardWidth}
                         cardHeight={item.cardHeight}
-                        hideCard={item.hideCard}
                       />
                     ))}
                   </div>
