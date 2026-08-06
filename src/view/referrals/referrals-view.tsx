@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Bell, CheckCircle, Clock, Copy, Diamond, Share2 } from "lucide-react"
+import { CheckCircle, Clock, Copy, Diamond, Share2 } from "lucide-react"
 import { DashboardLayout } from "@/layouts/DashboardLayout"
 import { TopNav } from "@/components/dashboard/TopNav"
 import { MobilePageHeader } from "@/components/dashboard/MobilePageHeader"
