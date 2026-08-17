@@ -38,7 +38,7 @@ export function SpnOverview({ status: initialStatus = "loaded" }: SpnOverviewPro
   ]
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="mx-auto flex min-h-screen max-w-[1600px] bg-white">
       <SpnOverviewSidebar
         providerProfile={spnProviderProfileMock}
         isOpen={isSidebarOpen}

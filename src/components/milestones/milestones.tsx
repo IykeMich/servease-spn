@@ -45,7 +45,7 @@ export function Milestones() {
   const earningsIcon = isEmpty ? Gift : activeCategory === "jobs" ? Landmark : Briefcase
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="mx-auto flex min-h-screen max-w-[1600px] bg-white">
       <SpnOverviewSidebar
         activeLabel="Milestones"
         providerProfile={spnProviderProfileMock}

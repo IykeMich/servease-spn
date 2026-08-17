@@ -76,6 +76,7 @@ export function SpnOverviewTopbar({
           <>
             <div className="fixed inset-0 z-40" onClick={() => setIsNotificationsOpen(false)} />
             <SpnOverviewNotificationsPanel
+              status={status}
               notifications={notificationItems}
               onClose={() => setIsNotificationsOpen(false)}
               onMarkAllRead={() =>
@@ -83,6 +84,7 @@ export function SpnOverviewTopbar({
                   previousNotifications.map((notification) => ({ ...notification, isUnread: false })),
                 )
               }
+              onRetry={() => onStatusChange("loaded")}
             />
           </>
         )}

@@ -3,6 +3,7 @@ import { Award, LayoutGrid, Medal, Share2, BarChart3, Star, X } from "lucide-rea
 import { cn } from "@/lib/utils"
 import { SpnIconButton } from "@/components/spn-overview/spn-icon-button"
 import { SpnAvatarInitials } from "@/components/spn-overview/spn-avatar-initials"
+import { SpnServeaseLogo } from "@/components/spn-overview/spn-servease-logo"
 import type { SpnProviderProfile } from "@/components/spn-overview/spn-overview-mocks"
 
 interface SpnNavItem {
@@ -14,9 +15,9 @@ interface SpnNavItem {
 const spnNavItems: SpnNavItem[] = [
   { label: "Overview", icon: LayoutGrid, path: "/overview" },
   { label: "Milestones", icon: Award, path: "/milestones" },
-  { label: "Badges", icon: Medal },
-  { label: "Referrals", icon: Share2 },
-  { label: "Leaderboard", icon: BarChart3 },
+  { label: "Badges", icon: Medal, path: "/badges" },
+  { label: "Referrals", icon: Share2, path: "/referrals" },
+  { label: "Leaderboard", icon: BarChart3, path: "/leaderboard" },
 ]
 
 interface SpnOverviewSidebarProps {
@@ -40,15 +41,12 @@ export function SpnOverviewSidebar({
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex h-screen w-58.75 shrink-0 flex-col bg-spn-sidebar shadow-[0_5px_18px_rgba(0,0,0,0.1)] transition-transform duration-200 lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex h-screen w-58.75 shrink-0 flex-col bg-spn-sidebar shadow-[0_5px_18px_rgba(0,0,0,0.1)] transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div className="flex items-center justify-between px-7 py-9">
-          <div className="flex items-center gap-2 font-poppins text-lg text-spn-green">
-            <span>Serv</span>
-            <span className="rounded-[3px] bg-spn-green px-2 py-1 text-white">Ease</span>
-          </div>
+          <SpnServeaseLogo />
           <SpnIconButton
             icon={X}
             ariaLabel="Close menu"
