@@ -99,3 +99,21 @@ body,
 body {
   overflow-x: hidden;
 }
+
+.spn-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-spn-green) transparent;
+}
+
+.spn-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.spn-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.spn-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-spn-green);
+  border-radius: 9999px;
+}
