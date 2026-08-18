@@ -5,9 +5,15 @@ Parameters:
   GitHubOrganization:
     Type: String
     Default: SKYGRID-TECH
+  GitHubOrganizationId:
+    Type: String
+    Default: "208857388"
   GitHubRepository:
     Type: String
     Default: serveaseapp-spn-web
+  GitHubRepositoryId:
+    Type: String
+    Default: "1308958814"
   GitHubEnvironment:
     Type: String
     Default: dev
@@ -38,7 +44,7 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubOrganization}/${GitHubRepository}:environment:${GitHubEnvironment}
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubOrganization}@${GitHubOrganizationId}/${GitHubRepository}@${GitHubRepositoryId}:environment:${GitHubEnvironment}
       Policies:
         - PolicyName: ManageSpnWebDevStack
           PolicyDocument:
@@ -54,6 +60,7 @@ Resources:
                   - cloudformation:DescribeStacks
                   - cloudformation:ExecuteChangeSet
                   - cloudformation:GetTemplate
+                  - cloudformation:GetTemplateSummary
                   - cloudformation:UpdateStack
                 Resource: !Sub arn:${AWS::Partition}:cloudformation:us-east-1:${AWS::AccountId}:stack/${SiteStackName}/*
               - Sid: ManageSiteBucket
@@ -62,6 +69,8 @@ Resources:
                   - s3:CreateBucket
                   - s3:GetBucketPolicy
                   - s3:GetBucketPublicAccessBlock
+                  - s3:GetBucketLocation
+                  - s3:GetBucketOwnershipControls
                   - s3:GetBucketTagging
                   - s3:GetBucketVersioning
                   - s3:GetEncryptionConfiguration
@@ -86,11 +95,16 @@ Resources:
                 Action:
                   - acm:AddTagsToCertificate
                   - acm:DescribeCertificate
+                  - acm:GetCertificate
+                  - acm:ListTagsForCertificate
                   - acm:RequestCertificate
                 Resource: "*"
               - Sid: ManageSiteDns
                 Effect: Allow
-                Action: route53:ChangeResourceRecordSets
+                Action:
+                  - route53:ChangeResourceRecordSets
+                  - route53:GetHostedZone
+                  - route53:ListResourceRecordSets
                 Resource: !Sub arn:${AWS::Partition}:route53:::hostedzone/${HostedZoneId}
               - Sid: ReadDnsChanges
                 Effect: Allow

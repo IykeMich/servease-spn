@@ -14,7 +14,8 @@ assigns no-cache to `index.html`, and invalidates CloudFront.
 
 The workflow authenticates to AWS with GitHub OIDC. No long-lived AWS access
 key is stored in GitHub. The IAM trust is restricted to this repository's
-`dev` Environment.
+`dev` Environment and uses the organization's immutable organization and
+repository IDs in the custom OIDC subject claim.
 
 ## One-time bootstrap
 
