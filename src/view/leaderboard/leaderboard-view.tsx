@@ -1,7 +1,7 @@
 import { useState } from "react"
-import { ChevronLeft } from "lucide-react"
 import { DashboardLayout } from "@/layouts/DashboardLayout"
 import { TopNav } from "@/components/dashboard/TopNav"
+import { MobilePageHeader } from "@/components/dashboard/MobilePageHeader"
 import { SpnFullErrorState } from "@/components/spn-overview/spn-full-error-state"
 import { SpnOverviewDevStateSwitcher } from "@/components/spn-overview/spn-overview-dev-state-switcher"
 import type { SpnOverviewStatus } from "@/components/spn-overview/spn-overview-mocks"
@@ -191,21 +191,7 @@ export default function LeaderboardView() {
 
         {/* ========== Mobile Layout (below md) ========== */}
         <div className="md:hidden">
-          {/* Mobile Header: Back Arrow + Title */}
-          <div className="mb-6 mt-2 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Go back"
-                onClick={() => window.history.back()}
-                className="grid h-10 w-10 shrink-0 place-items-center text-spn-ink"
-              >
-                <ChevronLeft className="h-7 w-7 text-spn-ink" strokeWidth={2} />
-              </button>
-              <h1 className="font-['Lato',Arial,sans-serif] text-[26px] font-bold text-spn-ink">Leaderboard</h1>
-            </div>
-            <SpnOverviewDevStateSwitcher status={status} onStatusChange={setStatus} />
-          </div>
+          <MobilePageHeader title="Leaderboard" />
 
           {status === "error" ? (
             <div className="mt-8">

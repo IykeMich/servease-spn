@@ -1,9 +1,10 @@
-import { useState, useContext } from "react"
-import { Menu, BadgeCheck, Briefcase, Wallet } from "lucide-react"
+import { useState } from "react"
+import { BadgeCheck, Briefcase, Wallet } from "lucide-react"
 import { BadgeItem } from "@/components/badges/BadgeItem"
 import type { BadgeItemProps } from "@/components/badges/BadgeItem"
 import { DashboardLayout, DashboardLayoutContext } from "@/layouts/DashboardLayout"
 import { TopNav } from "@/components/dashboard/TopNav"
+import { MobilePageHeader } from "@/components/dashboard/MobilePageHeader"
 import { figmaAssets } from "@/components/dashboard/assets"
 import { SpnFullErrorState } from "@/components/spn-overview/spn-full-error-state"
 import { SpnOverviewDevStateSwitcher } from "@/components/spn-overview/spn-overview-dev-state-switcher"
@@ -88,7 +89,6 @@ const specialBadges: BadgeItemProps[] = [
 
 export default function BadgesView() {
   const [status, setStatus] = useState<SpnOverviewStatus>("loaded")
-  const layoutContext = useContext(DashboardLayoutContext)
 
   return (
     <DashboardLayout>
@@ -179,14 +179,12 @@ export default function BadgesView() {
                         iconSrc={item.iconSrc}
                         size="sm"
                         isEarned={item.isEarned}
-                        locked={item.locked}
                         badgeColor={item.badgeColor}
                         textColor={item.textColor}
                         iconWidth={item.iconWidth}
                         iconHeight={item.iconHeight}
                         cardWidth={item.cardWidth}
                         cardHeight={item.cardHeight}
-                        hideCard={item.hideCard}
                       />
                     ))}
                   </div>
@@ -198,20 +196,7 @@ export default function BadgesView() {
 
         {/* ========== Mobile Layout (below md) ========== */}
         <div className="md:hidden">
-          {/* Mobile header: hamburger menu + Badges */}
-          <div className="mb-8 mt-2 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Open menu"
-                onClick={layoutContext?.openSidebar}
-                className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#0b7a5f] bg-white shadow-sm"
-              >
-                <Menu className="size-5 text-[#0b7a5f]" strokeWidth={1.5} />
-              </button>
-              <h1 className="font-['Lato',Arial,sans-serif] text-[28px] font-bold text-spn-ink">Badges</h1>
-            </div>
-          </div>
+          <MobilePageHeader title="Badges" />
 
           {status === "error" ? (
             <SpnFullErrorState
@@ -290,14 +275,12 @@ export default function BadgesView() {
                         iconSrc={item.iconSrc}
                         size="sm"
                         isEarned={item.isEarned}
-                        locked={item.locked}
                         badgeColor={item.badgeColor}
                         textColor={item.textColor}
                         iconWidth={item.iconWidth}
                         iconHeight={item.iconHeight}
                         cardWidth={item.cardWidth}
                         cardHeight={item.cardHeight}
-                        hideCard={item.hideCard}
                       />
                     ))}
                   </div>

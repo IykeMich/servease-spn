@@ -73,8 +73,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     <>
       {showOverlay && <div className="fixed inset-0 z-40 bg-black/40 md:hidden" onClick={onClose} />}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 h-screen w-[235px] shrink-0 flex-col overflow-x-hidden bg-[#f9fffc] opacity-100 shadow-[0px_5px_20.9px_0px_rgba(0,0,0,0.1)] transition-transform duration-200 md:static md:flex md:h-[1024px] md:min-h-[1024px] md:translate-x-0 ${
-          isVisible ? "flex translate-x-0" : "hidden -translate-x-full md:flex md:translate-x-0"
+        className={`fixed inset-y-0 left-0 z-50 h-screen w-[235px] shrink-0 flex-col overflow-x-hidden bg-[#f9fffc] opacity-100 shadow-[0px_5px_20.9px_0px_rgba(0,0,0,0.1)] transition-transform duration-200 md:static md:flex md:h-[1024px] md:min-h-[1024px] md:translate-x-0 md:visible md:pointer-events-auto ${
+          isVisible ? "flex translate-x-0 visible pointer-events-auto" : "flex -translate-x-full invisible pointer-events-none md:translate-x-0"
         }`}
       >
         <div className="flex h-full w-full flex-col justify-between lg:min-h-[1024px]">

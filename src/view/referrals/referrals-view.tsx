@@ -1,7 +1,8 @@
-import { useContext, useState } from "react"
-import { Bell, CheckCircle, Clock, Copy, Diamond, Menu, Share2 } from "lucide-react"
-import { DashboardLayout, DashboardLayoutContext } from "@/layouts/DashboardLayout"
+import { useState } from "react"
+import { CheckCircle, Clock, Copy, Diamond, Share2 } from "lucide-react"
+import { DashboardLayout } from "@/layouts/DashboardLayout"
 import { TopNav } from "@/components/dashboard/TopNav"
+import { MobilePageHeader } from "@/components/dashboard/MobilePageHeader"
 import { SpnFullErrorState } from "@/components/spn-overview/spn-full-error-state"
 import { SpnOverviewDevStateSwitcher } from "@/components/spn-overview/spn-overview-dev-state-switcher"
 import type { SpnOverviewStatus } from "@/components/spn-overview/spn-overview-mocks"
@@ -399,7 +400,6 @@ function MobileReferralsList() {
 
 export default function ReferralsView() {
   const [status, setStatus] = useState<SpnOverviewStatus>("loaded")
-  const layoutContext = useContext(DashboardLayoutContext)
 
   const handleRetry = () => {
     setStatus("loading")
@@ -490,28 +490,7 @@ export default function ReferralsView() {
 
         {/* =========== MOBILE (below md) =========== */}
         <div className="md:hidden">
-          {/* Header: Hamburger menu + Title + Notification bell */}
-          <div className="mb-6 mt-2 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Open menu"
-                onClick={layoutContext?.openSidebar}
-                className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#0b7a5f] bg-white shadow-sm"
-              >
-                <Menu className="size-5 text-[#0b7a5f]" strokeWidth={1.5} />
-              </button>
-              <h1 className="font-['Lato',Arial,sans-serif] text-[28px] font-bold text-spn-ink">Referral Program</h1>
-            </div>
-            <button
-              type="button"
-              aria-label="Notifications"
-              className="relative grid h-12 w-12 shrink-0 place-items-center rounded-[14px] border border-[#0b7a5f] bg-white shadow-sm"
-            >
-              <Bell className="size-5 text-[#f4c34a]" strokeWidth={1.5} />
-              <span className="absolute right-2.5 top-2.5 size-2.5 rounded-full bg-[#0b7a5f]" />
-            </button>
-          </div>
+          <MobilePageHeader title="Referral Program" showBell />
 
           {status === "error" ? (
             <div className="mt-6">
