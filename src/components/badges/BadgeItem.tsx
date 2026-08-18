@@ -3,7 +3,7 @@ import { figmaAssets } from "@/components/dashboard/assets"
 import { cn } from "@/lib/utils"
 import { Lock } from "lucide-react"
 
-interface BadgeItemProps {
+export interface BadgeItemProps {
   label: string
   iconSrc?: string
   icon?: ComponentType<{ className?: string; strokeWidth?: number; style?: React.CSSProperties }>

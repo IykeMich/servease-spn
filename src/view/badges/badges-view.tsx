@@ -1,6 +1,7 @@
 import { useState, useContext } from "react"
 import { Menu, BadgeCheck, Briefcase, Wallet } from "lucide-react"
 import { BadgeItem } from "@/components/badges/BadgeItem"
+import type { BadgeItemProps } from "@/components/badges/BadgeItem"
 import { DashboardLayout, DashboardLayoutContext } from "@/layouts/DashboardLayout"
 import { TopNav } from "@/components/dashboard/TopNav"
 import { figmaAssets } from "@/components/dashboard/assets"
@@ -61,7 +62,7 @@ const lockedMilestones = [
   { label: "₦100M", icon: Wallet, isEarned: false },
 ]
 
-const specialBadges = [
+const specialBadges: BadgeItemProps[] = [
   {
     label: "Verified Provider",
     sublabel: "Jan 2025",
