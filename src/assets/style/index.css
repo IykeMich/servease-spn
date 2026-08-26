@@ -38,6 +38,9 @@
   --color-spn-silver: #c0c0c0;
   --color-spn-sidebar: #f9fffc;
   --color-spn-ink: #333333;
+  /* Shared page-shell cap: past this width the layout stays centered
+     instead of stretching further. Change once here, applies everywhere. */
+  --container-spn-page: 1800px;
 }
 
 :root {

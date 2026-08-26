@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form"
 import { Eye, EyeOff, Lock, Mail } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { SpnButton } from "@/components/spn-overview/spn-button"
+import { AuthSocialButtons } from "@/components/auth/auth-social-buttons"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/providers/auth-provider"
 import { loginFormDefaultValues, loginFormSchema, type LoginFormData } from "@/validation/auth/login"
@@ -109,16 +110,18 @@ export function AuthLoginForm() {
         <span className="text-sm font-medium text-spn-ink/70">Remember me</span>
       </button>
 
-      <SpnButton type="submit" disabled={isLoginPending} className="h-12 text-base disabled:opacity-60">
+      <SpnButton type="submit" disabled={isLoginPending} className="h-12 text-base disabled:opacity-60 hover:text-zinc-200">
         {isLoginPending ? "Signing in..." : "Sign in"}
       </SpnButton>
 
-      <p className="text-center text-sm text-spn-ink/60">
+      <AuthSocialButtons />
+
+      {/* <p className="text-center text-sm text-spn-ink/60">
         Don&apos;t have an account?{" "}
         <a href="#" className="font-semibold text-spn-green hover:text-spn-green-dark">
           Sign up
         </a>
-      </p>
+      </p> */}
     </form>
   )
 }

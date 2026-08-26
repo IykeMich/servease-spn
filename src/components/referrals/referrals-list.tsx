@@ -24,16 +24,16 @@ export function ReferralsList({ referrals }: ReferralsListProps) {
         </div>
       ) : (
         <>
-          <div className="hidden lg:block">
+          <div className="hidden overflow-x-auto lg:block">
             <div
-              className={`grid ${referralsTableGridColumns} gap-3 px-6 py-3 text-xs font-bold uppercase text-spn-ink/40`}
+              className={`grid ${referralsTableGridColumns} min-w-155 gap-3 px-6 py-3 text-xs font-bold uppercase text-spn-ink/40`}
             >
               <span>Provider</span>
               <span>Date</span>
               <span>Jobs</span>
               <span>Status</span>
             </div>
-            <div className="spn-scrollbar max-h-96 overflow-y-auto border-t border-black/20">
+            <div className="spn-scrollbar max-h-96 min-w-155 overflow-y-auto border-t border-black/20">
               {referrals.map((referral) => (
                 <ReferralsTableRow key={referral.id} referral={referral} />
               ))}
