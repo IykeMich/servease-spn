@@ -1,65 +1,41 @@
 import { useState } from "react"
-import { Briefcase, Gift, Landmark } from "lucide-react"
+import { Briefcase, Landmark } from "lucide-react"
 import { SpnOverviewSidebar } from "@/components/spn-overview/spn-overview-sidebar"
 import { SpnOverviewTopbar } from "@/components/spn-overview/spn-overview-topbar"
 import { SpnFullErrorState } from "@/components/spn-overview/spn-full-error-state"
 import { MilestonesTabs } from "@/components/milestones/milestones-tabs"
 import { MilestonesTabContent } from "@/components/milestones/milestones-tab-content"
-import {
-  milestonesEarningsEmptyBanner,
-  milestonesEarningsEmptyMock,
-  milestonesEarningsMock,
-  milestonesJobsEmptyBanner,
-  milestonesJobsEmptyMock,
-  milestonesJobsMock,
-  type MilestoneCategoryId,
-} from "@/components/milestones/milestones-mocks"
-import {
-  spnDateRangeLabelMock,
-  spnNotificationsMock,
-  spnProviderProfileMock,
-  type SpnOverviewStatus,
-} from "@/components/spn-overview/spn-overview-mocks"
+import { toEmptyBanner, toMilestoneCategoryData } from "@/components/milestones/milestones-view-model"
+import type { MilestoneCategoryId } from "@/components/milestones/milestones-mocks"
+import { spnDateRangeLabelMock, spnNotificationsMock, type SpnOverviewStatus } from "@/components/spn-overview/spn-overview-mocks"
+import { useMilestonesQuery } from "@/queries/milestones-queries"
+import { useProviderDisplay } from "@/hooks/use-provider-display"
 
 export function Milestones() {
-  const [status, setStatus] = useState<SpnOverviewStatus>("loaded")
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState<MilestoneCategoryId>("jobs")
+  const providerProfile = useProviderDisplay()
+  const { data, isLoading, isError, refetch } = useMilestonesQuery()
 
-  const isEmpty = status === "empty"
+  const status: SpnOverviewStatus = isLoading ? "loading" : isError ? "error" : "loaded"
 
-  const categoryData = isEmpty
-    ? activeCategory === "jobs"
-      ? milestonesJobsEmptyMock
-      : milestonesEarningsEmptyMock
-    : activeCategory === "jobs"
-      ? milestonesJobsMock
-      : milestonesEarningsMock
-
-  const emptyBanner = isEmpty
-    ? activeCategory === "jobs"
-      ? milestonesJobsEmptyBanner
-      : milestonesEarningsEmptyBanner
-    : undefined
-
-  const earningsIcon = isEmpty ? Gift : activeCategory === "jobs" ? Landmark : Briefcase
+  const activeTab = data ? (activeCategory === "jobs" ? data.jobs : data.earnings) : undefined
+  const categoryData = activeTab ? toMilestoneCategoryData(activeCategory, activeTab) : undefined
+  const isEmpty = activeTab ? activeTab.achieved === 0 : false
+  const emptyBanner = isEmpty && activeTab ? toEmptyBanner(activeCategory, activeTab) : undefined
+  const earningsIcon = isEmpty ? Landmark : activeCategory === "jobs" ? Landmark : Briefcase
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-[1600px] bg-white">
-      <SpnOverviewSidebar
-        activeLabel="Milestones"
-        providerProfile={spnProviderProfileMock}
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-      />
+    <div className="mx-auto flex min-h-screen max-w-spn-page bg-white">
+      <SpnOverviewSidebar activeLabel="Milestones" providerProfile={providerProfile} isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
       <main className="flex-1 px-4 py-6 sm:px-6 md:px-8 lg:px-10 lg:py-8">
         <SpnOverviewTopbar
-          providerProfile={spnProviderProfileMock}
+          providerProfile={providerProfile}
           dateRangeLabel={spnDateRangeLabelMock}
           notifications={spnNotificationsMock}
           status={status}
-          onStatusChange={setStatus}
+          onRetry={() => refetch()}
           onOpenSidebar={() => setIsSidebarOpen(true)}
         />
 
@@ -74,12 +50,14 @@ export function Milestones() {
           <SpnFullErrorState
             title="Couldn't load milestones"
             descriptionLines={["Check your connection and try again.", "Nothing you have achieved has been lost."]}
-            onRetry={() => setStatus("loaded")}
+            onRetry={() => refetch()}
           />
         ) : (
           <div className="mt-6">
             <MilestonesTabs activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
-            <MilestonesTabContent categoryData={categoryData} earningsIcon={earningsIcon} emptyBanner={emptyBanner} />
+            {categoryData && (
+              <MilestonesTabContent categoryData={categoryData} earningsIcon={earningsIcon} emptyBanner={emptyBanner} />
+            )}
           </div>
         )}
       </main>

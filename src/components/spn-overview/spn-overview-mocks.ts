@@ -56,62 +56,12 @@ export interface SpnNotification {
   isUnread: boolean
 }
 
-// TODO(orval): replace with useGetSpnProviderProfile()
-export const spnProviderProfileMock: SpnProviderProfile = {
-  fullName: "Linda Okoye",
-  role: "Provider",
-  initials: "LO",
-}
-
-// TODO(orval): replace with useGetSpnTierProgress()
-export const spnTierProgressMock: SpnTierProgress = {
-  currentTier: "Gold",
-  tierPercent: 53,
-  jobsCompleted: 263,
-  rewardEarnings: "₦85,000",
-  nextTierCopy: "237 jobs to Platinum",
-  earningsCurrent: "₦2.9M",
-  earningsTarget: "₦50M",
-  earningsPercent: 23,
-}
-
-// TODO(orval): replace with useGetSpnClimbTiers()
-export const spnClimbTiersMock: SpnClimbTier[] = [
-  { tier: "Platinum", requirement: "+500 Jobs · ₦50M", jobsRequirement: "500+ Jobs", isCurrent: false, isLocked: true },
-  { tier: "Gold", requirement: "+250 Jobs · ₦10M", jobsRequirement: "250+ Jobs", isCurrent: true, isLocked: false },
-  { tier: "Silver", requirement: "+100 Jobs · ₦1M+", jobsRequirement: "100+ Jobs", isCurrent: false, isLocked: false },
-  { tier: "Bronze", requirement: "+25 Jobs", jobsRequirement: "25+ Jobs", isCurrent: false, isLocked: false },
-]
-
-// TODO(orval): replace with useGetSpnMilestonesSummary()
-export const spnMilestonesInProgressMock = 3
-
-// TODO(orval): replace with useGetSpnBadgesSummary()
-export const spnBadgesEarnedMock = 6
-
-// TODO(orval): replace with useGetSpnReferralProgress()
-export const spnReferralProgressMock: SpnReferralProgress = {
-  referralsMade: 5,
-  nextRewardCopy: "15 more to unlock ₦50,000",
-  milestones: [
-    { threshold: 5, achieved: true },
-    { threshold: 20, achieved: false },
-    { threshold: 50, achieved: false },
-  ],
-}
-
-// TODO(orval): replace with useGetSpnNextMilestone()
-export const spnNextMilestoneMock: SpnNextMilestone = {
-  rewardAmount: "₦100,000",
-  jobsCompletedCopy: "500 Jobs Completed",
-  jobsRemainingCopy: "237 jobs to go - also unlocks Platinum eligibility.",
-  progressPercent: 31,
-}
-
-// TODO(orval): replace with useGetSpnDateRange()
+// PBP - pending backend provision: spn-provider.yaml has no endpoint for the
+// topbar's date-range filter. Wire this to a real query once one exists.
 export const spnDateRangeLabelMock = "30th May 2025"
 
-// TODO(orval): replace with useGetSpnNotifications()
+// PBP - pending backend provision: spn-provider.yaml has no notifications
+// endpoint at all. Replace with a real feed once the backend exposes one.
 export const spnNotificationsMock: SpnNotification[] = [
   {
     id: "1",

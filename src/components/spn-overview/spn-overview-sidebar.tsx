@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router"
-import { Award, LayoutGrid, Medal, Share2, BarChart3, Star, X } from "lucide-react"
+import { Award, ChevronsUpDown, LayoutGrid, Medal, Share2, BarChart3, Star, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { SpnIconButton } from "@/components/spn-overview/spn-icon-button"
 import { SpnAvatarInitials } from "@/components/spn-overview/spn-avatar-initials"
 import { SpnServeaseLogo } from "@/components/spn-overview/spn-servease-logo"
+import { SpnAccountMenu } from "@/components/spn-overview/spn-account-menu"
 import type { SpnProviderProfile } from "@/components/spn-overview/spn-overview-mocks"
 
 interface SpnNavItem {
@@ -93,13 +94,21 @@ export function SpnOverviewSidebar({
             className="relative overflow-hidden rounded-[18px] p-4"
             style={{ background: "linear-gradient(135deg, #28682fcc, #00543a)" }}
           >
-            <div className="flex items-center gap-2.5 rounded-full bg-white/12 py-1.5 pl-1.5 pr-4">
-              <SpnAvatarInitials initials={providerProfile.initials} />
-              <div className="flex flex-col">
-                <span className="text-sm text-white">{providerProfile.fullName}</span>
-                <span className="text-xs text-white/40">{providerProfile.role}</span>
-              </div>
-            </div>
+            <SpnAccountMenu
+              align="start"
+              onLoggedOut={onClose}
+              triggerClassName="flex w-full items-center gap-2.5 rounded-full bg-white/12 py-1.5 pl-1.5 pr-3 hover:bg-white/20"
+              trigger={
+                <>
+                  <SpnAvatarInitials initials={providerProfile.initials} />
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate text-sm text-white">{providerProfile.fullName}</span>
+                    <span className="text-xs text-white/40">{providerProfile.role}</span>
+                  </div>
+                  <ChevronsUpDown className="size-4 shrink-0 text-white/50" strokeWidth={1.75} />
+                </>
+              }
+            />
 
             <div className="mt-4 flex flex-col gap-0">
               <span className="text-xs font-bold text-white">Servease Provider Network (SPN)</span>

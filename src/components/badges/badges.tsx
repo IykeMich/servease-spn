@@ -4,36 +4,30 @@ import { SpnOverviewTopbar } from "@/components/spn-overview/spn-overview-topbar
 import { SpnFullErrorState } from "@/components/spn-overview/spn-full-error-state"
 import { BadgesSummaryPill } from "@/components/badges/badges-summary-pill"
 import { BadgesSection } from "@/components/badges/badges-section"
-import { badgesSectionsEmptyMock, badgesSectionsMock, countAchievedBadges, countTotalBadges } from "@/components/badges/badges-mocks"
-import {
-  spnDateRangeLabelMock,
-  spnNotificationsMock,
-  spnProviderProfileMock,
-  type SpnOverviewStatus,
-} from "@/components/spn-overview/spn-overview-mocks"
+import { toBadgeSections } from "@/components/badges/badges-view-model"
+import { spnDateRangeLabelMock, spnNotificationsMock, type SpnOverviewStatus } from "@/components/spn-overview/spn-overview-mocks"
+import { useBadgesQuery } from "@/queries/badges-queries"
+import { useProviderDisplay } from "@/hooks/use-provider-display"
 
 export function Badges() {
-  const [status, setStatus] = useState<SpnOverviewStatus>("loaded")
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const providerProfile = useProviderDisplay()
+  const { data, isLoading, isError, refetch } = useBadgesQuery()
 
-  const sections = status === "empty" ? badgesSectionsEmptyMock : badgesSectionsMock
+  const status: SpnOverviewStatus = isLoading ? "loading" : isError ? "error" : "loaded"
+  const sections = data ? toBadgeSections(data) : []
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-[1600px] bg-white">
-      <SpnOverviewSidebar
-        activeLabel="Badges"
-        providerProfile={spnProviderProfileMock}
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-      />
+    <div className="mx-auto flex min-h-screen max-w-spn-page bg-white">
+      <SpnOverviewSidebar activeLabel="Badges" providerProfile={providerProfile} isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
       <main className="flex-1 px-4 py-6 sm:px-6 md:px-8 lg:px-10 lg:py-8">
         <SpnOverviewTopbar
-          providerProfile={spnProviderProfileMock}
+          providerProfile={providerProfile}
           dateRangeLabel={spnDateRangeLabelMock}
           notifications={spnNotificationsMock}
           status={status}
-          onStatusChange={setStatus}
+          onRetry={() => refetch()}
           onOpenSidebar={() => setIsSidebarOpen(true)}
         />
 
@@ -48,11 +42,11 @@ export function Badges() {
           <SpnFullErrorState
             title="Couldn't load badges"
             descriptionLines={["Check your connection and try again.", "Badges we've already earned are safe."]}
-            onRetry={() => setStatus("loaded")}
+            onRetry={() => refetch()}
           />
         ) : (
           <div className="mt-6 flex flex-col gap-4">
-            <BadgesSummaryPill achievedCount={countAchievedBadges(sections)} totalCount={countTotalBadges(sections)} />
+            <BadgesSummaryPill achievedCount={data?.earned ?? 0} totalCount={data?.total ?? 0} />
 
             {sections.map((section) => (
               <BadgesSection key={section.id} section={section} />

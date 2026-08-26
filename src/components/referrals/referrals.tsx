@@ -6,38 +6,33 @@ import { ReferralsCodeCard } from "@/components/referrals/referrals-code-card"
 import { ReferralsProgressCard } from "@/components/referrals/referrals-progress-card"
 import { ReferralsEmptyNotice } from "@/components/referrals/referrals-empty-notice"
 import { ReferralsList } from "@/components/referrals/referrals-list"
-import { referralCodeMock, referralsListMock } from "@/components/referrals/referrals-mocks"
-import {
-  spnDateRangeLabelMock,
-  spnNotificationsMock,
-  spnProviderProfileMock,
-  spnReferralProgressMock,
-  type SpnOverviewStatus,
-} from "@/components/spn-overview/spn-overview-mocks"
+import { toReferralItem } from "@/components/referrals/referrals-view-model"
+import { spnDateRangeLabelMock, spnNotificationsMock, type SpnOverviewStatus } from "@/components/spn-overview/spn-overview-mocks"
+import { toReferralProgress } from "@/lib/spn-format"
+import { useReferralsQuery } from "@/queries/referrals-queries"
+import { useProviderDisplay } from "@/hooks/use-provider-display"
 
 export function Referrals() {
-  const [status, setStatus] = useState<SpnOverviewStatus>("loaded")
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const providerProfile = useProviderDisplay()
+  const { data, isLoading, isError, refetch } = useReferralsQuery()
 
-  const isEmpty = status === "empty"
-  const referrals = isEmpty ? [] : referralsListMock
+  const status: SpnOverviewStatus = isLoading ? "loading" : isError ? "error" : "loaded"
+  const referrals = data?.referrals.map(toReferralItem) ?? []
+  const isEmpty = data ? data.made === 0 : false
+  const referralProgress = data ? toReferralProgress(data.steps, data.made, data.nextReward, data.remainingToNext) : { referralsMade: 0, nextRewardCopy: "", milestones: [] }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-[1600px] bg-white">
-      <SpnOverviewSidebar
-        activeLabel="Referrals"
-        providerProfile={spnProviderProfileMock}
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-      />
+    <div className="mx-auto flex min-h-screen max-w-spn-page bg-white">
+      <SpnOverviewSidebar activeLabel="Referrals" providerProfile={providerProfile} isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
       <main className="flex-1 px-4 py-6 sm:px-6 md:px-8 lg:px-10 lg:py-8">
         <SpnOverviewTopbar
-          providerProfile={spnProviderProfileMock}
+          providerProfile={providerProfile}
           dateRangeLabel={spnDateRangeLabelMock}
           notifications={spnNotificationsMock}
           status={status}
-          onStatusChange={setStatus}
+          onRetry={() => refetch()}
           onOpenSidebar={() => setIsSidebarOpen(true)}
         />
 
@@ -52,12 +47,12 @@ export function Referrals() {
           <SpnFullErrorState
             title="Couldn't load referrals"
             descriptionLines={["Check your connection and try again.", "Your referral code and history are safe."]}
-            onRetry={() => setStatus("loaded")}
+            onRetry={() => refetch()}
           />
         ) : (
-          <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-[420px_1fr]">
+          <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-[420px_minmax(0,1fr)]">
             <div className="flex flex-col gap-4">
-              <ReferralsCodeCard code={referralCodeMock} />
+              <ReferralsCodeCard code={data?.referralCode ?? ""} />
               {isEmpty ? (
                 <ReferralsEmptyNotice
                   centered
@@ -65,7 +60,7 @@ export function Referrals() {
                   description="Start sharing your code to track signups and rewards here."
                 />
               ) : (
-                <ReferralsProgressCard progress={spnReferralProgressMock} />
+                <ReferralsProgressCard progress={referralProgress} />
               )}
             </div>
 
