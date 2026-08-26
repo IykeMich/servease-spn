@@ -1,3 +1,5 @@
+import type { SpnApiLeaderboardParams } from "@/lib/api/leaderboard-api"
+
 export const authKeys = {
   me: ["auth", "me"] as const,
 }
@@ -15,7 +17,7 @@ export const badgesKeys = {
 }
 
 export const leaderboardKeys = {
-  list: ["leaderboard", "list"] as const,
+  list: (params: SpnApiLeaderboardParams = {}) => ["leaderboard", "list", params] as const,
 }
 
 export const referralsKeys = {

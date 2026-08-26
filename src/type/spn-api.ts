@@ -198,17 +198,34 @@ export interface SpnApiBadgesResponse {
 }
 
 export interface SpnApiLeaderboardEntry {
-  rank: number
+  rank: number | null
   providerId: string
   userId: string
+  name: string
+  trade: string
+  avatarUrl: string | null
   tier: SpnApiTier
   jobsCompleted: number
-  cumulativeEarnings: SpnApiDecimalString
-  isAmbassador: boolean
+  isYou: boolean
+}
+
+export interface SpnApiLeaderboardPeriod {
+  year: number
+  month: number
+  startsAt: string
+  endsAt: string
+  timeZone: string
+}
+
+export interface SpnApiCurrentLeaderboardProvider extends SpnApiLeaderboardEntry {
+  eligible: boolean
+  message: string | null
 }
 
 export interface SpnApiLeaderboardResponse {
-  entries: SpnApiLeaderboardEntry[]
+  period: SpnApiLeaderboardPeriod
+  topProviders: SpnApiLeaderboardEntry[]
+  currentProvider: SpnApiCurrentLeaderboardProvider
   refreshedAt: string
 }
 

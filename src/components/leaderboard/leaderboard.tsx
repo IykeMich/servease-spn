@@ -8,17 +8,21 @@ import { toLeaderboardCurrentUser, toLeaderboardPodium, toLeaderboardRows } from
 import { spnDateRangeLabelMock, spnNotificationsMock, type SpnOverviewStatus } from "@/components/spn-overview/spn-overview-mocks"
 import { useLeaderboardQuery } from "@/queries/leaderboard-queries"
 import { useProviderDisplay } from "@/hooks/use-provider-display"
-import { useAuth } from "@/providers/auth-provider"
 
 export function Leaderboard() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const providerProfile = useProviderDisplay()
-  const { user } = useAuth()
   const { data, isLoading, isError, refetch } = useLeaderboardQuery()
 
   const status: SpnOverviewStatus = isLoading ? "loading" : isError ? "error" : "loaded"
-  const entries = data?.entries ?? []
-  const currentUser = toLeaderboardCurrentUser(entries, user?.userId, providerProfile.fullName, providerProfile.initials)
+  const topProviders = data?.topProviders ?? []
+  const currentUser = data
+    ? toLeaderboardCurrentUser(data.currentProvider)
+    : {
+        initials: providerProfile.initials,
+        name: `${providerProfile.fullName} (You)`,
+        emptyMessage: "Complete your first job this month to appear on the leaderboard.",
+      }
 
   return (
     <div className="mx-auto flex min-h-screen max-w-spn-page bg-white">
@@ -49,8 +53,8 @@ export function Leaderboard() {
           />
         ) : (
           <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-[520px_minmax(0,1fr)]">
-            <LeaderboardPodium entries={toLeaderboardPodium(entries)} />
-            <LeaderboardRankings rows={toLeaderboardRows(entries)} currentUser={currentUser} />
+            <LeaderboardPodium entries={toLeaderboardPodium(topProviders)} />
+            <LeaderboardRankings rows={toLeaderboardRows(topProviders)} currentUser={currentUser} />
           </div>
         )}
       </main>

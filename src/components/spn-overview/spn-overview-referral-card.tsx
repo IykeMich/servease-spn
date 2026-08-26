@@ -15,7 +15,7 @@ export function SpnOverviewReferralCard({ status, referralProgress }: SpnOvervie
   const isError = status === "error"
 
   return (
-    <SpnCard className="flex-1 p-5 sm:p-7">
+    <SpnCard className="p-5 sm:p-6 w-full max-w-[488px]">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-extrabold text-spn-ink">Referral Program</h3>
         <ChevronRight className="size-6 text-spn-ink" strokeWidth={1.5} />

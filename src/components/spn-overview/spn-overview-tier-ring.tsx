@@ -1,34 +1,31 @@
 import type { ReactNode } from "react"
-import { RadialBar, RadialBarChart, PolarAngleAxis } from "recharts"
+import { figmaAssets } from "@/components/dashboard/assets"
 import { cn } from "@/lib/utils"
 
 interface SpnOverviewTierRingProps {
-  percent: number
-  arcColor: string
-  trackColor: string
+  percent?: number
+  arcColor?: string
+  trackColor?: string
   innerClassName?: string
+  size?: number
+  isGreyedOut?: boolean
   children: ReactNode
 }
 
-export function SpnOverviewTierRing({ percent, arcColor, trackColor, innerClassName, children }: SpnOverviewTierRingProps) {
+export function SpnOverviewTierRing({ innerClassName, size = 96, isGreyedOut = false, children }: SpnOverviewTierRingProps) {
+  const insetPx = Math.round(size * (22 / 122))
+
   return (
-    <div className="relative size-30.5 shrink-0">
-      <RadialBarChart
-        width={122}
-        height={122}
-        cx="50%"
-        cy="50%"
-        innerRadius="72%"
-        outerRadius="100%"
-        barSize={16}
-        startAngle={90}
-        endAngle={-270}
-        data={[{ value: percent }]}
+    <div className="relative shrink-0" style={{ width: `${size}px`, height: `${size}px` }}>
+      <img
+        alt="Tier Ring"
+        src={figmaAssets.tierRing}
+        className={cn("h-full w-full object-contain", isGreyedOut && "grayscale opacity-60")}
+      />
+      <div
+        className={cn("absolute flex flex-col items-center justify-center gap-0.5 rounded-full", innerClassName)}
+        style={{ inset: `${insetPx}px` }}
       >
-        <PolarAngleAxis type="number" domain={[0, 100]} tick={false} axisLine={false} />
-        <RadialBar dataKey="value" cornerRadius={30} fill={arcColor} background={{ fill: trackColor }} isAnimationActive={false} />
-      </RadialBarChart>
-      <div className={cn("absolute inset-4 flex flex-col items-center justify-center gap-0.5 rounded-full", innerClassName)}>
         {children}
       </div>
     </div>

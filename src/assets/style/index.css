@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=Poppins:wght@400&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -33,8 +34,8 @@
   --color-spn-green-dark-2: #28682f;
   --color-spn-gold: #f4c34a;
   --color-spn-gold-light: #ffe196;
-  --color-spn-silver: #c0c0c0;
   --color-spn-bronze: #cd7f32;
+  --color-spn-silver: #c0c0c0;
   --color-spn-sidebar: #f9fffc;
   --color-spn-ink: #333333;
   /* Shared page-shell cap: past this width the layout stays centered
@@ -88,6 +89,18 @@
 body {
   @apply bg-background text-foreground;
   font-family: var(--font-lato);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
 }
 
 .spn-scrollbar {

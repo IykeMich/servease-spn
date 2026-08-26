@@ -5,7 +5,8 @@ import type { SpnOverviewStatus } from "@/components/spn-overview/spn-overview-m
 
 interface SpnOverviewStatCardProps {
   status: SpnOverviewStatus
-  icon: LucideIcon
+  icon?: LucideIcon
+  imageSrc?: string
   iconClassName?: string
   cardClassName?: string
   label: string
@@ -16,6 +17,7 @@ interface SpnOverviewStatCardProps {
 export function SpnOverviewStatCard({
   status,
   icon: StatIcon,
+  imageSrc,
   iconClassName,
   cardClassName,
   label,
@@ -27,8 +29,12 @@ export function SpnOverviewStatCard({
   const isError = status === "error"
 
   return (
-    <SpnCard className={cn("flex-1 p-5 sm:p-8", cardClassName)}>
-      <StatIcon className={cn("size-7.5", iconClassName)} strokeWidth={1.75} />
+    <SpnCard className={cn("flex-1 p-5 lg:h-[180px] w-full max-w-[232px]", cardClassName)}>
+      {imageSrc ? (
+        <img alt="" src={imageSrc} className={cn("h-[30px] w-[30px] object-contain", iconClassName)} />
+      ) : StatIcon ? (
+        <StatIcon className={cn("size-7.5", iconClassName)} strokeWidth={1.75} />
+      ) : null}
       <div className="mt-6 flex flex-col gap-2.5 sm:mt-8">
         <span className="text-base font-semibold text-spn-ink/80">{label}</span>
         {isLoading ? (
